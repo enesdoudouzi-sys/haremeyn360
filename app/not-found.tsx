@@ -1,0 +1,1 @@
+import Link from "next/link";export default function NotFound(){return <main className="not-found"><span>404 · SAYFA BULUNAMADI</span><h1>Aradığın sayfa bu yolculukta yok.</h1><p>Bağlantıyı kontrol et veya ana sayfaya dön.</p><Link className="btn" href="/">Ana sayfaya dön</Link></main>}
