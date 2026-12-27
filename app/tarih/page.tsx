@@ -1,0 +1,1 @@
+import {Shell} from "@/components/shell";import {timeline} from "@/lib/content";export default function History(){return <Shell active="Tarih Atlası"><div className="content"><small>KÂBE'DEN GÜNÜMÜZE</small><h1>Tarih Atlası</h1>{timeline.map(t=><article className="panel history" key={t.title}><small>{t.year}</small><h2>{t.title}</h2><p>{t.text}</p></article>)}</div></Shell>}
