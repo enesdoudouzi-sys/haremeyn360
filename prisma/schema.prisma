@@ -7,7 +7,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole { USER EDITOR ADMIN }
+enum UserRole {\n  USER\n  EDITOR\n  ADMIN\n}
 
 model User {
   id           String     @id @default(cuid())
