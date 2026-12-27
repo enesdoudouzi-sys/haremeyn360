@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole { USER EDITOR ADMIN }
+
+model User {
+  id           String     @id @default(cuid())
+  email        String     @unique
+  name         String?
+  role         UserRole   @default(USER)
+  progress     Progress[]
+  bookmarks    Bookmark[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Course {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  category    String
+  description String    @db.Text
+  level       String    @default("BEGINNER")
+  published   Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  lessons     Lesson[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  @@index([published, sortOrder])
+}
+
+model Lesson {
+  id          String    @id @default(cuid())
+  courseId    String
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  slug        String
+  title       String
+  summary     String    @db.Text
+  body        String    @db.Text
+  sourceNotes String?   @db.Text
+  sortOrder   Int       @default(0)
+  published   Boolean   @default(false)
+  progress    Progress[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  @@unique([courseId, slug])
+  @@index([courseId, published, sortOrder])
+}
+
+model Progress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+  updatedAt   DateTime @updatedAt
+  @@unique([userId, lessonId])
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemType  String
+  itemId    String
+  createdAt DateTime @default(now())
+  @@unique([userId, itemType, itemId])
+}
+
+model Dua {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  arabic      String   @db.Text
+  transliteration String @db.Text
+  translation String   @db.Text
+  source      String
+  context     String?
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model HistoricalEvent {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  period      String
+  title       String
+  yearLabel   String
+  summary     String   @db.Text
+  sourceNotes String?  @db.Text
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([published, sortOrder])
+}
