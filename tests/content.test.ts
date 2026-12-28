@@ -17,7 +17,7 @@ test("learning modules have unique slugs and required display fields", () => {
   }
 });
 
-test("timeline entries have unique slugs is not applicable; required timeline fields exist", () => {
+test("timeline entries include all required display fields", () => {
   assert.ok(timeline.length > 0);
 
   for (const event of timeline) {
