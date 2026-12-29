@@ -1,0 +1,19 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { loginSchema, registerSchema } from "../lib/validators";
+
+test("registration normalizes email and accepts a strong password", () => {
+  const result = registerSchema.safeParse({ email: "  TEST@example.com ", password: "a-very-strong-password", name: "Test User" });
+  assert.equal(result.success, true);
+  if (result.success) assert.equal(result.data.email, "test@example.com");
+});
+
+test("registration rejects short passwords and invalid email", () => {
+  assert.equal(registerSchema.safeParse({ email: "invalid", password: "short-password" }).success, false);
+  assert.equal(registerSchema.safeParse({ email: "test@example.com", password: "short" }).success, false);
+});
+
+test("login requires a valid email and a non-empty password", () => {
+  assert.equal(loginSchema.safeParse({ email: "test@example.com", password: "secret" }).success, true);
+  assert.equal(loginSchema.safeParse({ email: "test@example.com", password: "" }).success, false);
+});
