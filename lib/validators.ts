@@ -14,3 +14,8 @@ export const loginSchema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
   password: z.string().min(1).max(72),
 });
+
+export const roleUpdateSchema = z.object({
+  userId: z.string().min(1),
+  role: z.enum(["USER", "EDITOR", "ADMIN"]),
+});
