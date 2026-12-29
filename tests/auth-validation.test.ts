@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loginSchema, registerSchema } from "../lib/validators";
+import { editorCourseCreateSchema, editorCourseUpdateSchema, loginSchema, registerSchema } from "../lib/validators";
 
 test("registration normalizes email and accepts a strong password", () => {
   const result = registerSchema.safeParse({ email: "  TEST@example.com ", password: "a-very-strong-password", name: "Test User" });
@@ -23,7 +23,6 @@ test("registration rejects passwords exceeding bcrypt's UTF-8 byte limit", () =>
   assert.equal(result.success, false);
 });
 
-import { editorCourseCreateSchema, editorCourseUpdateSchema } from "../lib/validators";
 
 test("editor course creation requires a safe slug and meaningful content", () => {
   const valid = { slug: "kaaba-history", title: "History of the Kaaba", category: "HISTORY", description: "An introductory course with a sufficiently detailed description." };
