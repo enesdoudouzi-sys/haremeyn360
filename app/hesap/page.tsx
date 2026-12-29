@@ -1,7 +1,7 @@
 import { Shell } from "@/components/shell";
 import { AccountPanel } from "@/components/account-panel";
 
-export const metadata = { title: "Mein Konto" };
+export const metadata = { title: "Mein Konto", robots: { index: false, follow: false } };
 
 export default function AccountPage() {
   return <Shell active="Mein Konto">
