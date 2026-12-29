@@ -1,5 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
+import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
@@ -62,4 +63,9 @@ export async function revokeCurrentSession() {
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   if (!token) return;
   await prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } });
+}
+
+export function isSameOriginRequest(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  return !origin || origin === new URL(request.url).origin;
 }
