@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authorizeRoles } from "@/lib/authorization";
+import { isSameOriginRequest } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { roleUpdateSchema } from "@/lib/validators";
 
@@ -21,6 +22,7 @@ export async function GET() {
 }
 
 export async function PATCH(request: NextRequest) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Ungültige Herkunft." }, { status: 403 });
   const access = await authorizeRoles(["ADMIN"]);
   if (access.response) return access.response;
 
