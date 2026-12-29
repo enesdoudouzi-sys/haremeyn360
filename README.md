@@ -80,6 +80,8 @@ Before public launch, add distributed rate limiting to authentication endpoints,
 6. Every push to `main` can trigger an automatic deployment.
 
 No secrets belong in GitHub source files. Use Vercel environment variables for production credentials.
+The first administrator must be provisioned manually by an authorized operator through a secure database session after registration, for example by updating the role for the verified account email to `ADMIN`. There is deliberately no public administrator-registration endpoint.
+
 
 ## Content quality note
 
