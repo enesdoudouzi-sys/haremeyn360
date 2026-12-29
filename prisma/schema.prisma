@@ -16,10 +16,12 @@ enum UserRole {
 model User {
   id           String     @id @default(cuid())
   email        String     @unique
+  passwordHash String?
   name         String?
   role         UserRole   @default(USER)
   progress     Progress[]
   bookmarks    Bookmark[]
+  sessions     Session[]
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 }
@@ -106,4 +108,16 @@ model HistoricalEvent {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   @@index([published, sortOrder])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
 }
