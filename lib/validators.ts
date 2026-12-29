@@ -6,13 +6,13 @@ export const bookmarkSchema = z.object({ itemType: z.enum(["LESSON", "COURSE", "
 
 export const registerSchema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
-  password: z.string().min(12).max(72),
+  password: z.string().min(12).max(72).refine((value) => new TextEncoder().encode(value).length <= 72),
   name: z.string().trim().min(2).max(80).optional(),
 });
 
 export const loginSchema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
-  password: z.string().min(1).max(72),
+  password: z.string().min(1).max(72).refine((value) => new TextEncoder().encode(value).length <= 72),
 });
 
 export const roleUpdateSchema = z.object({
