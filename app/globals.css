@@ -3,3 +3,29 @@
 
 /* Academy discovery and application states */
 .page-heading{display:flex;align-items:center;justify-content:space-between;margin:10px 0 30px}.page-heading h1,.content h1{font:600 36px/1.18 'Playfair Display';margin:12px 0}.page-heading .lead{color:var(--muted);margin:0}.heading-mark{font-size:76px;color:#d7c49c;opacity:.8}.explorer-tools{display:flex;flex-direction:column;gap:14px;margin:26px 0 18px}.searchbox{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 14px;max-width:520px;color:#8b927f}.searchbox input{border:0;outline:0;background:transparent;width:100%;padding:14px 0;font:inherit;font-size:13px;color:var(--ink)}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:99px;background:#fff;padding:8px 14px;font:inherit;font-size:11px;color:var(--muted);cursor:pointer}.filter.active{background:var(--green);border-color:var(--green);color:white}.module-card{min-height:230px;display:flex;flex-direction:column}.card-top{display:flex;align-items:center;gap:10px;color:#9a8b6a}.card-top small{margin-right:auto}.icon-tile{width:34px;height:34px;border-radius:10px;background:#f2f0e8;display:grid;place-items:center;color:var(--green)}.module-index{display:block;color:#a6a69a;font-size:9px;letter-spacing:1.6px;margin-top:22px}.module-card h3{margin:8px 0}.module-card p{flex:1}.module-card b{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:8px}.empty-state{background:#fff;border:1px dashed #d8d5c9;border-radius:12px;padding:24px;color:var(--muted);font-size:13px}.not-found{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;max-width:680px;margin:auto;padding:32px}.not-found>span{color:#9a7b42;letter-spacing:2px;font-size:11px}.not-found h1{font:600 42px 'Playfair Display'}.not-found p{color:var(--muted)}button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}@media(max-width:850px){.page-heading h1,.content h1{font-size:30px}.heading-mark{font-size:48px}.module-card{min-height:190px}}
+
+
+/* Account and authentication */
+.account-panel{max-width:760px;margin:10px auto 30px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 12px 35px rgba(23,42,39,.04)}
+.account-panel>small,.account-success small{color:#987643;letter-spacing:1.6px;font-size:10px;font-weight:700}
+.account-panel h2{font:600 27px 'Playfair Display';margin:10px 0}
+.account-note{font-size:13px;line-height:1.7;color:var(--muted);max-width:570px}
+.account-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:-4px 0 25px;padding-bottom:14px}
+.account-tabs button{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:7px;font:600 12px 'DM Sans';cursor:pointer}
+.account-tabs button.selected{background:#edf1ed;color:var(--green)}
+.account-form{display:grid;gap:15px;margin-top:22px}
+.account-form label{display:grid;gap:7px;color:var(--ink);font-size:12px;font-weight:600}
+.account-form input{width:100%;padding:12px 13px;border:1px solid #dcded6;border-radius:8px;background:#fcfcfa;color:var(--ink);font:14px 'DM Sans';outline:none}
+.account-form input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(181,141,80,.12)}
+.account-hint{color:var(--muted);font-size:11px}
+.account-error{margin:0;padding:11px 13px;border-radius:8px;background:#fff0ed;color:#9b3c2d;font-size:12px}
+.account-button{border:0;cursor:pointer;width:max-content;min-width:170px}
+.account-button:disabled{opacity:.6;cursor:wait}
+.account-success{display:flex;align-items:center;gap:17px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.account-success>span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e8f0e9;color:#315c50;font-size:20px}
+.account-success h2{margin:5px 0}.account-success p{margin:0;color:var(--muted);font-size:12px}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.account-stats article{background:#f8f8f4;border:1px solid var(--line);border-radius:10px;padding:15px}
+.account-stats small{display:block;color:var(--muted);font-size:10px;line-height:1.5}
+.account-stats strong{display:block;margin-top:8px;font:600 21px 'Playfair Display';color:var(--green)}
+@media(max-width:600px){.account-panel{padding:20px}.account-stats{grid-template-columns:1fr}.account-success{align-items:flex-start}}
