@@ -17,3 +17,8 @@ test("login requires a valid email and a non-empty password", () => {
   assert.equal(loginSchema.safeParse({ email: "test@example.com", password: "secret" }).success, true);
   assert.equal(loginSchema.safeParse({ email: "test@example.com", password: "" }).success, false);
 });
+
+test("registration rejects passwords exceeding bcrypt's UTF-8 byte limit", () => {
+  const result = registerSchema.safeParse({ email: "test@example.com", password: "ä".repeat(37) });
+  assert.equal(result.success, false);
+});
