@@ -49,7 +49,11 @@ Authenticated user endpoints:
 - `GET /api/progress` and `POST /api/progress` — read or upsert the current user's lesson progress.
 - `GET /api/bookmarks`, `POST /api/bookmarks`, and `DELETE /api/bookmarks` — manage the current user's bookmarks.
 
-Administrator endpoint:
+Editor / administrator endpoints:
+- `POST /api/editor/courses` — create an unpublished course draft.
+- `PATCH /api/editor/courses/:id` — update course content; only ADMIN may change publication status.
+
+Administrator endpoints:
 - `GET /api/admin/users` — list users.
 - `PATCH /api/admin/users` — change a user's role. The last administrator cannot be demoted.
 
