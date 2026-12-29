@@ -1,12 +1,13 @@
 import { compare } from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
-import { attachSessionCookie, createSession } from "@/lib/auth";
+import { attachSessionCookie, createSession, isSameOriginRequest } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { loginSchema } from "@/lib/validators";
 
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Ungültige Herkunft." }, { status: 403 });
   let body: unknown;
   try {
     body = await request.json();
