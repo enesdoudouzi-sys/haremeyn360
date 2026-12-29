@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
-import { clearSessionCookie, revokeCurrentSession } from "@/lib/auth";
+import { NextRequest, NextResponse } from "next/server";
+import { clearSessionCookie, isSameOriginRequest, revokeCurrentSession } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
-export async function POST() {
+export async function POST(request: NextRequest) {
+  if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Ungültige Herkunft." }, { status: 403 });
   try {
     await revokeCurrentSession();
   } catch {
