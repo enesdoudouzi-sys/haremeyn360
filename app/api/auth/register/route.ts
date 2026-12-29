@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
   const parsed = registerSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Bitte E-Mail, Namen und ein Passwort mit mindestens 12 Zeichen prüfen.", details: parsed.error.flatten() }, { status: 400 });
+    return NextResponse.json({ error: "Bitte E-Mail-Adresse und Passwort mit mindestens 12 Zeichen prüfen.", details: parsed.error.flatten() }, { status: 400 });
   }
 
   try {
