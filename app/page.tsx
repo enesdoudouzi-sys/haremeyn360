@@ -1,2 +1,44 @@
-import Link from "next/link";import {Shell} from "@/components/shell";import {modules,timeline,duas} from "@/lib/content";
-export default function Home(){return <Shell><div className="content"><section className="hero"><small>KÂBE&apos;DEN MEDİNE&apos;YE · BİLGİ VE MANEVİYAT</small><h1>Haremeyn yolculuğuna<br/>bilinçle hazırlan.</h1><p>Kâbe&apos;nin tarihinden Osmanlı Haremeyn hizmetlerine, ibadet rehberlerinden kişisel seyahat ajandana kadar kapsamlı bir öğrenme deneyimi.</p><Link className="btn" href="/akademi">Akademiye başla ↗</Link></section><div className="stats"><article><small>Öğrenme modülü</small><h2>{modules.length}</h2><small>Tarih · İbadet · Seyahat</small></article><article><small>Tarih durağı</small><h2>{timeline.length}</h2><small>Kronolojik atlas</small></article><article><small>Dua koleksiyonu</small><h2>{duas.length}</h2><small>Anlam ve kaynakla</small></article></div><h2 className="section-title">Akademi modülleri</h2><div className="grid">{modules.map(m=><Link className="card" href={"/akademi/"+m.slug} key={m.slug}><small>{m.kind}</small><h3>{m.title}</h3><p>{m.description}</p><b>Modülü aç ↗</b></Link>)}</div><h2 className="section-title">Tarihsel yolculuk</h2><div className="panel">{timeline.map(t=><p key={t.title}><b>{t.year} · {t.title}</b><br/>{t.text}</p>)}</div></div></Shell>}
+import Link from "next/link";
+import { Shell } from "@/components/shell";
+import { modules, timeline } from "@/lib/content";
+
+const destinations = [
+  { region: "SPANIEN", name: "Andalusien", detail: "Alhambra, Córdoba und das kulturelle Erbe von al-Andalus.", tag: "Architektur · Wissenschaft · Geschichte" },
+  { region: "BOSNIEN UND HERZEGOWINA", name: "Bosnien", detail: "Sarajevo, Mostar und osmanisch geprägte Kulturgeschichte.", tag: "Städte · Traditionen · Kulturerbe" },
+  { region: "SAUDI-ARABIEN", name: "Mekka & Medina", detail: "Zentrale Orte der islamischen Geschichte und Pilgerreise.", tag: "Geschichte · Religion · Pilgerreise" },
+  { region: "JERUSALEM", name: "Kudüs", detail: "Eine Stadt mit vielschichtiger religiöser und historischer Bedeutung.", tag: "Altstadt · Religion · Geschichte" },
+  { region: "USBEKISTAN", name: "Buhara", detail: "Gelehrsamkeit, Seidenstraße und beeindruckende Baukunst.", tag: "Gelehrte · Seidenstraße · Architektur" },
+];
+
+export default function Home() {
+  return <Shell><div className="content">
+    <section className="hero">
+      <small>CULTURE · HISTORY · TRAVEL</small>
+      <h1>Die Welt entdecken.<br />Ihre Geschichten verstehen.</h1>
+      <p>Entdecke historische Orte, religiöse und kulturelle Traditionen sowie besondere Reiseziele. Lerne Hintergründe kennen und finde lokale Reiseleiter und authentische Touren.</p>
+      <Link className="btn" href="/tarih">Geschichte entdecken ↗</Link>
+    </section>
+    <div className="stats">
+      <article><small>Startregionen</small><h2>{destinations.length}</h2><small>Fünf Kulturregionen</small></article>
+      <article><small>Lernmodule</small><h2>{modules.length}</h2><small>Wissen und Hintergründe</small></article>
+      <article><small>Geschichtsstationen</small><h2>{timeline.length}</h2><small>Chronologischer Überblick</small></article>
+    </div>
+    <h2 className="section-title">Kulturregionen entdecken</h2>
+    <div className="grid">{destinations.map((destination) => <article className="card" key={destination.name}>
+      <small>{destination.region}</small><h3>{destination.name}</h3><p>{destination.detail}</p><b>{destination.tag}</b>
+    </article>)}</div>
+    <h2 className="section-title">Mehr als ein Reiseführer</h2>
+    <div className="grid">
+      <article className="card"><small>GESCHICHTE & KULTUR</small><h3>Orte wirklich verstehen</h3><p>Historische Ereignisse, religiöse Bedeutung, Architektur und kulturelle Zusammenhänge verständlich entdecken.</p><Link href="/tarih">Zum Geschichtsatlas ↗</Link></article>
+      <article className="card"><small>DIGITALER GUIDE</small><h3>Geschichten vor Ort erleben</h3><p>Perspektivisch mit Fotos, Audioguides, Karten und mehrsprachigen Erklärungen direkt am historischen Ort.</p><span>In Entwicklung</span></article>
+      <article className="card"><small>REISEVERMITTLUNG</small><h3>Mit lokalen Experten reisen</h3><p>Perspektivisch geprüfte Reiseleiter, lokale Anbieter und thematische Touren entdecken und anfragen.</p><span>In Entwicklung</span></article>
+    </div>
+    <h2 className="section-title">Wissen vertiefen</h2>
+    <div className="grid">{modules.slice(0, 3).map((module) => <Link className="card" href={"/akademi/" + module.slug} key={module.slug}>
+      <small>{module.kind}</small><h3>{module.title}</h3><p>{module.description}</p><b>Modul entdecken ↗</b>
+    </Link>)}</div>
+    <h2 className="section-title">Historische Zeitreise</h2>
+    <div className="panel">{timeline.map((item) => <p key={item.title}><b>{item.year} · {item.title}</b><br />{item.text}</p>)}</div>
+    <p className="side-note">Die Inhalte werden schrittweise erweitert und redaktionell geprüft.</p>
+  </div></Shell>;
+}
