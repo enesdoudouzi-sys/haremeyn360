@@ -1,12 +1,26 @@
-# HAREMEYN 360°
+# ZAYORA
 
-HAREMEYN 360° is a Turkish-language learning platform for the Kaaba, Mecca, Medina, Hajj/Umrah preparation, and the history of the Haramain.
+**Culture · History · Travel**
+
+ZAYORA is a culture, history, and travel discovery platform. Its initial focus is on five regions: Andalusia, Bosnia and Herzegovina, Mecca and Medina, Jerusalem (Kudüs), and Bukhara/Uzbekistan. The platform is designed to expand to further countries and cultural regions.
+
+## Product direction
+
+- Discover historical places, architecture, traditions, and cultural heritage.
+- Learn historical and religious context through editorially reviewed content.
+- Build toward photo-assisted place discovery and multilingual audio guides.
+- Connect travellers with verified local guides and tour operators.
+- Add flight and hotel search through established external providers.
+- Provide user accounts, saved places, and personal trip planning.
+
+The current repository is an early product foundation. The destination overview and existing learning content are starter experiences. Photo recognition, audio guides, supplier onboarding, live inventory, flight/hotel search, payments, and booking workflows are not yet implemented.
 
 ## Technology
-- Next.js 15 App Router + React 19 + TypeScript
-- PostgreSQL + Prisma ORM
+
+- Next.js App Router, React, and TypeScript
+- PostgreSQL and Prisma ORM
 - Zod request validation
-- Responsive application shell and searchable learning catalogue
+- Responsive application shell
 - GitHub Actions validation workflow
 
 ## Local development
@@ -34,23 +48,25 @@ npm run db:seed
 
 Read-only API endpoints:
 - `GET /api/health`
-- `GET /api/learning-modules` (optional `?category=TARİH`)
+- `GET /api/learning-modules`
 - `GET /api/duas`
 - `GET /api/history`
 
-Without DATABASE_URL, catalogue APIs return the bundled starter content. User authentication, protected write endpoints, admin CMS, and persistent user progress are not yet enabled; do not expose database write operations until authentication and authorization are configured.
+Check route implementations and environment configuration before enabling production writes or public booking flows.
 
-## Deploy to Vercel
+## Development principles
 
-1. Sign in to Vercel using GitHub and import `enesdoudouzi-sys/haremeyn360`.
-2. Framework preset: **Next.js**; Root Directory: `./`.
-3. Build command: `npm run build`; Install command: `npm install`.
-4. Add `DATABASE_URL` in Vercel Project → Settings → Environment Variables after creating a PostgreSQL database (Neon, Supabase, or another managed PostgreSQL provider).
-5. Deploy. Then run the database schema and seed commands from a secure local environment or configured deployment job.
-6. Every push to `main` can trigger an automatic deployment.
+- Keep historical facts, religious traditions, and interpretations clearly distinguished.
+- Add references and editorial review to public history and religion content.
+- Verify guide and tour-provider identities before allowing paid listings.
+- Use established flight, hotel, and payment partners rather than building inventory systems from scratch.
+- Treat bookings, cancellations, refunds, and customer support as first-class workflows.
+- Do not store secrets in source control; use deployment environment variables.
 
-No secrets belong in GitHub source files. Use Vercel environment variables for production credentials.
+## Deployment
 
-## Content quality note
+The application is built for deployment on Vercel. Configure the project with the Next.js preset, install command `npm install`, and build command `npm run build`. Set `DATABASE_URL` and `NEXT_PUBLIC_APP_URL` in the deployment environment. Do not assume a production deployment is live until a successful deployment is confirmed.
 
-This is an evolving product foundation. The included historical and religious content is introductory starter material, not a comprehensive scholarly reference. Before public educational use, expand it with cited primary/academic sources and qualified editorial review.
+## Content quality
+
+Starter content is introductory and should not be treated as a comprehensive scholarly reference. Expand it with reliable primary and academic sources and review by qualified subject-matter editors before public educational use.
