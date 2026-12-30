@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
 import "./globals.css";
-const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://haremeyn360.vercel.app";
+
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://zayora.com";
+
 export const metadata: Metadata = {
   metadataBase: new URL(appUrl),
-  title: { default: "HAREMEYN 360° | Kâbe ve Haremeyn Akademisi", template: "%s | HAREMEYN 360°" },
-  description: "Kâbe tarihi, Haremeyn mirası, siyer ve hac-umre hazırlığı için kaynaklı öğrenme platformu.",
-  applicationName: "HAREMEYN 360°",
-  openGraph: { type: "website", locale: "tr_TR", siteName: "HAREMEYN 360°", title: "HAREMEYN 360°", description: "Haremeyn tarihi ve ibadet hazırlığı için öğrenme platformu." },
-  robots: { index: true, follow: true }
+  title: { default: "ZAYORA | Culture, History & Travel", template: "%s | ZAYORA" },
+  description: "Entdecke historische Orte, kulturelles Erbe und bedeutende Reiseziele. Lerne ihre Geschichten kennen und finde authentische Kulturreisen und lokale Reiseleiter.",
+  applicationName: "ZAYORA",
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    siteName: "ZAYORA",
+    title: "ZAYORA | Culture, History & Travel",
+    description: "Kultur erleben. Geschichte verstehen. Die Welt entdecken.",
+  },
+  robots: { index: true, follow: true },
 };
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="tr"><body>{children}</body></html>; }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="de"><body>{children}</body></html>;
+}
